@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "pstack",
+  "version": "0.15.53",
+  "description": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, and Grok.",
+  "author": {
+    "name": "Lauren Tan"
+  },
+  "homepage": "https://github.com/htkoca/pstack",
+  "repository": "https://github.com/htkoca/pstack",
+  "license": "MIT",
+  "keywords": [
+    "pstack",
+    "workflow",
+    "principles",
+    "review",
+    "subagents"
+  ],
+  "displayName": "pstack",
+  "agents": [
+    "./agents/comment-sicko.md",
+    "./agents/poteto-agent.md"
+  ]
+}

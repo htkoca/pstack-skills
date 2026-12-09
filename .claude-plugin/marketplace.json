@@ -1,0 +1,17 @@
+{
+  "name": "htkoca-pstack",
+  "owner": {
+    "name": "Tony Ko",
+    "url": "https://github.com/htkoca"
+  },
+  "plugins": [
+    {
+      "name": "pstack",
+      "source": "./plugins/pstack",
+      "description": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, and Grok."
+    }
+  ],
+  "metadata": {
+    "description": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, and Grok."
+  }
+}

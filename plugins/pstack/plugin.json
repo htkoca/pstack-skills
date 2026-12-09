@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pstack",
+  "version": "0.15.53",
+  "description": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, and Grok.",
+  "author": {
+    "name": "Lauren Tan"
+  },
+  "homepage": "https://github.com/htkoca/pstack",
+  "repository": "https://github.com/htkoca/pstack",
+  "license": "MIT",
+  "keywords": [
+    "pstack",
+    "workflow",
+    "principles",
+    "review",
+    "subagents"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "pstack",
+        "shortDescription": "Coding skills and agents",
+        "longDescription": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, and Grok.",
+        "developerName": "Lauren Tan",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://github.com/htkoca/pstack",
+        "defaultPrompt": [
+          "Use poteto-mode for this task",
+          "Review this change with pstack"
+        ]
+      }
+    }
+  }
+}
