@@ -39,10 +39,12 @@ def check_links(path, boundary):
 
 def check_agents(plugin, codex, claude):
     require("agents" not in codex, "Codex plugins cannot register Markdown agents")
-    sources = sorted((plugin / "agents").glob("*.md"))
+    sources = sorted((plugin / "common-agents").glob("*.md"))
     require(sources, "No shared agent definitions")
-    expected = [f"./agents/{path.name}" for path in sources]
+    expected = [f"./common-agents/{path.name}" for path in sources]
     require(claude.get("agents") == expected, "Claude agent paths differ from shared sources")
+    require({path.name for path in (plugin / "agents").glob("*.md")} == {path.name for path in sources},
+            "Grok agent copies differ from shared sources")
     require({path.stem for path in (plugin / "codex-agents").glob("*.toml")} == {path.stem for path in sources},
             "Codex agent templates differ from shared sources")
     for path in sources:

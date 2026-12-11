@@ -39,8 +39,8 @@ Native Claude Code and Grok register both bundled agents. T3 may instead pass th
 
 | Agent | Description |
 | --- | --- |
-| [comment-sicko](./agents/comment-sicko.md) | A deranged comment-hater that savors deletion and condemns workaround code. |
-| [poteto-agent](./agents/poteto-agent.md) | Delegate for code-writing and helper tasks during a poteto-mode run. Reads the full poteto-mode skill before working. The parent runs the playbook; this agent handles only its assigned scope. |
+| [comment-sicko](./common-agents/comment-sicko.md) | A deranged comment-hater that savors deletion and condemns workaround code. |
+| [poteto-agent](./common-agents/poteto-agent.md) | Delegate for code-writing and helper tasks during a poteto-mode run. Reads the full poteto-mode skill before working. The parent runs the playbook; this agent handles only its assigned scope. |
 
 ## Skills
 

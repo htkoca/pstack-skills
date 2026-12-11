@@ -5,7 +5,7 @@ pstack supports T3 Code managing Codex, Claude Code, and Grok, plus each provide
 ## Start each invocation
 
 1. Determine the runtime from the session instructions and exposed tools, not the model's name. In T3 Code, read [T3 guidance](./t3-code.md) first. Use the provider guides only for capabilities actually exposed in this session: [Codex](./codex.md), [Claude Code](./claude-code.md), [Grok](./grok.md).
-2. Derive `<pstack>` from this loaded skill's absolute path. It is the folder containing `skills/`, `agents/`, and `docs/`. Read bundled files locally.
+2. Derive `<pstack>` from this loaded skill's absolute path. It is the folder containing `skills/`, `common-agents/`, and `docs/`. Read bundled files locally.
 3. Read [model policy](./models.md) and the target project's `.pstack/models.md` when present. Missing preferences mean inherit the current model and effort. Never infer provider IDs or construct model IDs from effort names.
 4. Respect user and project instructions for scope, branches, worktrees, commits, reviews, communication, and installation. A skill does not override the host's permissions or authorize unrelated external actions.
 

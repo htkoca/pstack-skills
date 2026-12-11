@@ -85,7 +85,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Use the poteto-agent instructions for playbook delegates.** The main chat runs the playbook. Select the host's registered `poteto-agent` definition when available. Otherwise start a generic delegate whose first instructions read the shared `worker.md` and `agents/poteto-agent.md` files. Pass their absolute paths and the full path to this skill. Routed skills such as `swarm` and `interrogate` keep their own assigned roles.
+**Use the poteto-agent instructions for playbook delegates.** The main chat runs the playbook. Select the host's registered `poteto-agent` definition when available. Otherwise start a generic delegate whose first instructions read the shared `worker.md` and `common-agents/poteto-agent.md` files. Pass their absolute paths and the full path to this skill. Routed skills such as `swarm` and `interrogate` keep their own assigned roles.
 
 **Model and reasoning defaults.** Read `.pstack/models.md` and the [model policy](../../docs/harness/models.md) before spawning work. With no valid override, inherit the session model and effort. Use the role's explicit choices only when the current tool supports them. Never send another host's model ID or invent a reasoning parameter. A rejected override is reported, not retried under guessed IDs. If an explicitly required model is unavailable, report that lane incomplete.
 

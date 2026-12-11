@@ -4,7 +4,7 @@ In T3 Code, follow [T3 guidance](./t3-code.md) first. The mappings below describ
 
 ## Skills and agents
 
-Grok accepts this package's Claude-compatible manifest and discovers shared skills and Markdown agents. Plugin agents are namespaced, including `pstack:poteto-agent` and `pstack:comment-sicko`; compatibility imports from other providers are not required.
+Grok reads the root `plugin.json` and discovers Markdown agents in `agents/`. The generator copies the prompts from `common-agents/` into that directory. Grok exposes them as `pstack:poteto-agent` and `pstack:comment-sicko`.
 
 Native delegation uses `spawn_subagent`. Use a namespaced `subagent_type` only when that value is in its current enum. Omit it for the default generic agent; built-in role names are not necessarily legal enum values. Give a generic delegate the shared agent-file and `worker.md` paths to read first.
 

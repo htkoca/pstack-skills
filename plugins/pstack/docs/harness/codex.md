@@ -4,11 +4,11 @@ In T3 Code, follow [T3 guidance](./t3-code.md) first. Native Codex configuration
 
 ## Skills and agents
 
-Codex plugins load shared skills but do not register `agents/*.md`. Native custom agents use project `.codex/agents/*.toml` or `${CODEX_HOME:-~/.codex}/agents/*.toml`. Generated definitions are included in [`codex-agents/`](../../codex-agents/); they contain `name`, `description`, and `developer_instructions` and inherit the session model and permissions.
+Codex plugins load shared skills. Native custom agents use project `.codex/agents/*.toml` or `${CODEX_HOME:-~/.codex}/agents/*.toml`. Generated definitions are included in [`codex-agents/`](../../codex-agents/); they contain `name`, `description`, and `developer_instructions` and inherit the session model and permissions.
 
 When explicitly installing native named agents, copy those templates into the intended agent directory while preserving custom definitions, then start a new native session. The ops Codex installer performs this copy. Template copies need refreshing when their shared prompts change; package generation does not install them.
 
-In T3 or when the native spawn schema cannot select that role, give a generic delegate the absolute `agents/poteto-agent.md` or `agents/comment-sicko.md` path to read first. Include the package root, `worker.md`, and full `poteto-mode` path. This uses the prompt without claiming a named agent was registered.
+In T3 or when the native spawn schema cannot select that role, give a generic delegate the absolute `common-agents/poteto-agent.md` or `common-agents/comment-sicko.md` path to read first. Include the package root, `worker.md`, and full `poteto-mode` path. This uses the prompt without claiming a named agent was registered.
 
 ## Native tools and paths
 

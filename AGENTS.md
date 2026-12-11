@@ -40,10 +40,11 @@ Installation does not connect services or grant extra permissions.
 
 ## Keep agents shared
 
-`plugins/pstack/agents/*.md` owns each agent's prompt. Native Claude Code and
-Grok can register these definitions. Codex uses generated TOML templates in
-`codex-agents/`. T3 may instead need the shared prompt in a generic delegate's
-brief; do not claim a named agent was registered when it was only read.
+`plugins/pstack/common-agents/*.md` owns each agent's prompt. Claude Code and
+Cursor read these files through their manifests. Grok reads generated Markdown
+copies in `agents/`, and Codex uses generated TOML templates in `codex-agents/`.
+T3 may need the shared prompt in a generic delegate's brief. Claim registration
+only when the host exposes the named agent.
 
 Run `python3 scripts/sync_plugin.py` after changing agent prompts or skill
 descriptions. Never hand-edit generated Codex templates or the plugin README.
