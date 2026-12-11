@@ -8,6 +8,10 @@
     {
       "name": "pstack",
       "source": "./plugins/pstack",
+      "author": {
+        "name": "Tony Ko (fork maintainer), Lauren Tan (original author)",
+        "url": "https://github.com/htkoca"
+      },
       "description": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, and Grok."
     }
   ],

@@ -12,7 +12,7 @@ Answer the user's question about pstack, hand them a prompt they can send, and l
 
 A message that asks for work, such as "use pstack to fix this bug", is not a help question. Read [`poteto-mode`](../poteto-mode/SKILL.md), do the work under it, and explain how the current host invokes the skill; do not assume a persistent mode exists.
 
-This file maps questions to the skills and guide pages that hold the answers. Read the file before quoting it. Link its repository copy at `https://github.com/htkoca/pstack/blob/main/plugins/pstack/` followed by its path. This repository may require GitHub access.
+This file maps questions to the skills and guide pages that hold the answers. Read the file before quoting it. Link its repository copy at `https://github.com/htkoca/pstack-skills/blob/main/plugins/pstack/` followed by its path. This repository may require GitHub access.
 
 ## Find out what they need
 

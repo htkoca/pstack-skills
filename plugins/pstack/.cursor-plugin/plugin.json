@@ -1,12 +1,13 @@
 {
   "name": "pstack",
-  "version": "0.15.53",
+  "version": "0.15.54",
   "description": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, and Grok.",
   "author": {
-    "name": "Lauren Tan"
+    "name": "Tony Ko (fork maintainer), Lauren Tan (original author)",
+    "url": "https://github.com/htkoca"
   },
-  "homepage": "https://github.com/htkoca/pstack",
-  "repository": "https://github.com/htkoca/pstack",
+  "homepage": "https://github.com/htkoca/pstack-skills",
+  "repository": "https://github.com/htkoca/pstack-skills",
   "license": "MIT",
   "keywords": [
     "pstack",

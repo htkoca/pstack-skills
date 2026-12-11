@@ -1,6 +1,8 @@
 # pstack
 
-A personal copy of [Lauren Tan's pstack](https://github.com/cursor/plugins/tree/main/pstack), packaged like [htkoca/skills](https://github.com/htkoca/skills). One shared set of skills supports T3 Code with Codex, Claude Code, and Grok, plus their native CLIs.
+One shared set of skills supports T3 Code with Codex, Claude Code, and Grok, plus their native CLIs.
+
+This fork is maintained by [Tony Ko](https://github.com/htkoca). Lauren Tan created the [original pstack for Cursor](https://github.com/cursor/plugins/tree/main/pstack).
 
 ## Use in T3 Code
 
@@ -17,18 +19,18 @@ See [AGENTS.md](./AGENTS.md) for repository maintenance and validation rules.
 The native CLIs use the separate `htkoca-pstack` marketplace:
 
 ```sh
-claude plugin marketplace add https://github.com/htkoca/pstack.git
+claude plugin marketplace add https://github.com/htkoca/pstack-skills.git
 claude plugin install pstack@htkoca-pstack
 ```
 
 ```sh
-codex plugin marketplace add https://github.com/htkoca/pstack --ref main
+codex plugin marketplace add https://github.com/htkoca/pstack-skills --ref main
 codex plugin add pstack@htkoca-pstack
 ```
 
 ```sh
-grok plugin marketplace add https://github.com/htkoca/pstack.git
-grok plugin install 'https://github.com/htkoca/pstack.git#plugins/pstack' --trust
+grok plugin marketplace add https://github.com/htkoca/pstack-skills.git
+grok plugin install 'https://github.com/htkoca/pstack-skills.git#plugins/pstack' --trust
 ```
 
 These commands require the published layout and Git access. Local checkout paths also work. Native Claude Code and Grok load bundled agents. Native Codex needs the [TOML templates](./plugins/pstack/codex-agents/) installed separately; T3 can pass the shared agent prompt when its tools cannot select a named role. See [agent support](./plugins/pstack/docs/harness/codex.md).
