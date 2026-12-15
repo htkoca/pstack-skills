@@ -1,4 +1,4 @@
-# pstack
+# pstack-skills
 
 Portable skills and agent prompts for T3 Code, Codex, Claude Code, Grok, and Hermes Agent.
 
@@ -8,22 +8,22 @@ This fork is maintained by [Tony Ko](https://github.com/htkoca). Lauren Tan crea
 
 ```sh
 claude plugin marketplace add https://github.com/htkoca/pstack-skills.git
-claude plugin install pstack@htkoca-pstack
+claude plugin install pstack-skills@htkoca-pstack
 ```
 
 ```sh
 codex plugin marketplace add https://github.com/htkoca/pstack-skills --ref main
-codex plugin add pstack@htkoca-pstack
+codex plugin add pstack-skills@htkoca-pstack
 ```
 
 ```sh
 grok plugin marketplace add https://github.com/htkoca/pstack-skills.git
-grok plugin install 'https://github.com/htkoca/pstack-skills.git#plugins/pstack' --trust
+grok plugin install 'https://github.com/htkoca/pstack-skills.git#plugins/pstack-skills' --trust
 ```
 
 ```sh
-hermes plugins install htkoca/pstack-skills/plugins/pstack --no-enable
-hermes plugins enable pstack
+hermes plugins install 'https://github.com/htkoca/pstack-skills.git#plugins/pstack-skills' --no-enable
+hermes plugins enable pstack-skills
 ```
 
 Private repositories require Git access. Start a new session after installation.
@@ -38,7 +38,7 @@ Roles use the active runtime's delegation defaults unless the project has applic
 
 Read the [runtime guidance](./docs/harness/README.md) for host-specific tools, models, and limitations.
 
-In Hermes Agent, load `pstack:poteto-help`. Workflows can invoke shell commands and use the project files and tools available to the session. Review repository scope and permissions before running a workflow.
+In Hermes Agent, load `pstack-skills:poteto-help`. Workflows can invoke shell commands and use the project files and tools available to the session. Review repository scope and permissions before running a workflow.
 
 ## Agents
 

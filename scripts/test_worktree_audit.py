@@ -11,7 +11,7 @@ import time
 import unittest
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "plugins/pstack/skills/poteto-mode/scripts/worktree-audit.sh"
+SCRIPT = Path(__file__).resolve().parents[1] / "plugins/pstack-skills/skills/poteto-mode/scripts/worktree-audit.sh"
 
 
 class WorktreeAuditTests(unittest.TestCase):

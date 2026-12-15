@@ -2,7 +2,7 @@
 
 ## Skills and agents
 
-Find pstack skills with `skills_list` and load their qualified names with `skill_view`, for example `pstack:poteto-mode`. Use the returned `skill_dir` to find the package root two directories up. Read bundled guides and scripts through their absolute paths with the filesystem tools.
+Find pstack skills with `skills_list` and load their qualified names with `skill_view`, for example `pstack-skills:poteto-mode`. Use the returned `skill_dir` to find the package root two directories up. Read bundled guides and scripts through their absolute paths with the filesystem tools.
 
 Hermes loads the portable skills. For either bundled agent, use `delegate_task` with a `goal` and `context`. Put the absolute path to [poteto-agent](../../common-agents/poteto-agent.md) or [comment-sicko](../../common-agents/comment-sicko.md) in `context` and tell the child to read it first. For a poteto worker brief, also include the absolute path to [worker.md](../../skills/poteto-mode/worker.md). Include the workspace path, assigned files, expected output, and verification steps. These prompts run through generic Hermes delegates.
 

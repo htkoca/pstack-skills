@@ -6,8 +6,8 @@
   },
   "plugins": [
     {
-      "name": "pstack",
-      "source": "./plugins/pstack",
+      "name": "pstack-skills",
+      "source": "./plugins/pstack-skills",
       "author": {
         "name": "Tony Ko (fork maintainer), Lauren Tan (original author)",
         "url": "https://github.com/htkoca"

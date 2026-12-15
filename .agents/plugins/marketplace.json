@@ -1,14 +1,14 @@
 {
   "name": "htkoca-pstack",
   "interface": {
-    "displayName": "pstack"
+    "displayName": "pstack-skills"
   },
   "plugins": [
     {
-      "name": "pstack",
+      "name": "pstack-skills",
       "source": {
         "source": "local",
-        "path": "./plugins/pstack"
+        "path": "./plugins/pstack-skills"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -10,7 +10,7 @@ import textwrap
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins/pstack"
+PLUGIN = ROOT / "plugins/pstack-skills"
 
 
 def read_prompt(path):
@@ -47,25 +47,27 @@ def read_prompt(path):
 
 def generated_files():
     metadata = json.loads((PLUGIN / "plugin.json").read_text())
+    name = metadata["name"]
+    source = f'https://github.com/htkoca/pstack-skills.git#{PLUGIN.relative_to(ROOT).as_posix()}'
     lines = [
-        "# pstack", "", metadata["description"], "",
+        f"# {name}", "", metadata["description"], "",
         "This fork is maintained by [Tony Ko](https://github.com/htkoca). "
         "Lauren Tan created the [original pstack for Cursor](https://github.com/cursor/plugins/tree/main/pstack).",
         "", "## Install", "",
         "```sh",
         "claude plugin marketplace add https://github.com/htkoca/pstack-skills.git",
-        "claude plugin install pstack@htkoca-pstack",
+        f"claude plugin install {name}@htkoca-pstack",
         "```", "", "```sh",
         "codex plugin marketplace add https://github.com/htkoca/pstack-skills --ref main",
-        "codex plugin add pstack@htkoca-pstack",
+        f"codex plugin add {name}@htkoca-pstack",
         "```", "",
         "```sh",
         "grok plugin marketplace add https://github.com/htkoca/pstack-skills.git",
-        "grok plugin install 'https://github.com/htkoca/pstack-skills.git#plugins/pstack' --trust",
+        f"grok plugin install '{source}' --trust",
         "```", "",
         "```sh",
-        "hermes plugins install htkoca/pstack-skills/plugins/pstack --no-enable",
-        "hermes plugins enable pstack",
+        f"hermes plugins install '{source}' --no-enable",
+        f"hermes plugins enable {name}",
         "```", "",
         "Private repositories require Git access. Start a new session after installation.",
         "", "## Usage", "",
@@ -73,7 +75,7 @@ def generated_files():
         "", "In T3 Code, use the active chat provider and follow [T3 runtime guidance](./docs/harness/t3-code.md). Each new chat detects its own tools; a Codex chat does not imply later Claude or Grok chats use the same APIs.",
         "", "Roles use the active runtime's delegation defaults unless the project has applicable [model preferences](./docs/harness/models.md).",
         "", "Read the [runtime guidance](./docs/harness/README.md) for host-specific tools, models, and limitations.",
-        "", "In Hermes Agent, load `pstack:poteto-help`. Workflows can invoke shell commands and use the project files and tools available to the session. Review repository scope and permissions before running a workflow.",
+        "", f"In Hermes Agent, load `{name}:poteto-help`. Workflows can invoke shell commands and use the project files and tools available to the session. Review repository scope and permissions before running a workflow.",
         "", "## Agents", "",
         "Native Claude Code and Grok register both bundled agents. T3 may instead pass the shared prompt to a generic delegate. Native Codex requires the [TOML templates](./codex-agents/) to be configured separately, or a delegate instructed to read the agent source. See the [Codex guide](./docs/harness/codex.md).",
         "", "Hermes uses the same shared prompts in its generic delegates. See the [Hermes guide](./docs/harness/hermes.md).",

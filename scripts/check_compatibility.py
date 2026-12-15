@@ -49,7 +49,7 @@ def check_compatibility(plugin):
 
 if __name__ == "__main__":
     try:
-        count = check_compatibility(ROOT / "plugins/pstack")
+        count = check_compatibility(ROOT / "plugins/pstack-skills")
         print(f"Validated {count} shared skills for T3, Codex, Claude Code, Grok, and Hermes portability.")
     except (ValueError, OSError) as error:
         sys.exit(str(error))

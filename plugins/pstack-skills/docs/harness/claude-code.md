@@ -4,7 +4,7 @@ In T3 Code, follow [T3 guidance](./t3-code.md) for orchestration. The mappings b
 
 ## Skills and agents
 
-The plugin exposes skills such as `/pstack:poteto-mode` and the agents `pstack:poteto-agent` and `pstack:comment-sicko`. The main chat owns the playbook. A delegate receives the absolute package root, `worker.md`, the selected agent file, task scope, and verification contract.
+The plugin exposes skills such as `/pstack-skills:poteto-mode` and the agents `pstack-skills:poteto-agent` and `pstack-skills:comment-sicko`. The main chat owns the playbook. A delegate receives the absolute package root, `worker.md`, the selected agent file, task scope, and verification contract.
 
 Use `Agent` for native delegation and only its accepted fields. Select the namespaced agent when present. Otherwise use an available generic agent with the shared prompt files in its brief. Task-list and question tools depend on the current session; use those exposed or a short in-chat checklist/question. Background and isolation options are optional and must respect the user's worktree preference.
 

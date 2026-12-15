@@ -9,7 +9,7 @@ import sys
 import tomllib
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from sync_plugin import generated_files, read_prompt
+from sync_plugin import PLUGIN, generated_files, read_prompt
 from check_compatibility import check_compatibility
 
 
@@ -59,7 +59,7 @@ def check_agents(plugin, codex, claude):
 
 
 def check_packages():
-    check_compatibility(ROOT / "plugins/pstack")
+    check_compatibility(PLUGIN)
     for path, content in generated_files().items():
         require(path.is_file() and path.read_text(encoding="utf-8") == content,
                 f"Run scripts/sync_plugin.py: {path} is stale")

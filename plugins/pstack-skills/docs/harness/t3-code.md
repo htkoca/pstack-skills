@@ -24,7 +24,7 @@ Use T3's PR and check tools when required by this runtime. Link PRs after creati
 
 Read [model policy](./models.md) and project `.pstack/models.md`. Preserve the thread's provider, model, options, and permissions unless the user chooses a supported alternative. Do not assume a provider labelled Grok has a particular provider-instance ID; use the catalog's exact ID and capability record.
 
-Use the skills the current provider session actually exposes, or explicitly read this checkout's `plugins/pstack/skills/<name>/SKILL.md`. For newly authored project skills, use that provider's project skill root and report if native discovery in T3 remains unverified. Do not install copies into each provider just to make a delegated prompt readable.
+Use the skills the current provider session actually exposes, or explicitly read this checkout's `plugins/pstack-skills/skills/<name>/SKILL.md`. For newly authored project skills, use that provider's project skill root and report if native discovery in T3 remains unverified. Do not install copies into each provider just to make a delegated prompt readable.
 
 Use T3's thread-read tools for a named T3 thread, and use its returned link when referring to it. A thread ID is not a local transcript filename. Do not scan every provider's chat storage to locate a T3 conversation. For local source evidence, use the exact paths supplied by the runtime.
 

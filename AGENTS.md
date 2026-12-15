@@ -2,17 +2,17 @@
 
 ## Start
 
-- Read [README.md](README.md) for distribution and [runtime guidance](plugins/pstack/docs/harness/README.md) for host behavior.
+- Read [README.md](README.md) for distribution and [runtime guidance](plugins/pstack-skills/docs/harness/README.md) for host behavior.
 - Load the user's git and writing skills before implementing changes. Read the active host guide before changing a workflow that calls host tools.
 
-## Version the plugin
+## Versioning
 
 Keep the identity, shared metadata, and version consistent in:
 
-- `plugins/pstack/plugin.json`
-- `plugins/pstack/.claude-plugin/plugin.json`
-- `plugins/pstack/.codex-plugin/plugin.json`
-- `plugins/pstack/.cursor-plugin/plugin.json`
+- `plugins/pstack-skills/plugin.json`
+- `plugins/pstack-skills/.claude-plugin/plugin.json`
+- `plugins/pstack-skills/.codex-plugin/plugin.json`
+- `plugins/pstack-skills/.cursor-plugin/plugin.json`
 
 On each commit that changes the plugin, bump its patch version without being
 asked. A version already bumped for the pending change does not need another
@@ -25,7 +25,7 @@ update an installed copy automatically.
 
 ## Keep one portable source
 
-Shared skills live at `plugins/pstack/skills/`. Use the same source across hosts.
+Shared skills live at `plugins/pstack-skills/skills/`. Use the same source across hosts.
 Keep host-specific tool names, arguments, paths, and capabilities in
 `docs/harness/`. Shared skills link to that guidance.
 
@@ -42,7 +42,7 @@ Installation does not connect services or grant extra permissions.
 
 ## Keep agents shared
 
-`plugins/pstack/common-agents/*.md` owns each agent's prompt. Claude Code and
+`plugins/pstack-skills/common-agents/*.md` owns each agent's prompt. Claude Code and
 Cursor read these files through their manifests. Grok reads generated Markdown
 copies in `agents/`, and Codex uses generated TOML templates in `codex-agents/`.
 Hermes and T3 can pass the shared prompt in a generic delegate's brief. Claim
@@ -54,7 +54,7 @@ Carry the absolute worker and agent-file paths in delegated briefs.
 
 ## Keep documentation and distribution consistent
 
-The generated [plugin README](plugins/pstack/README.md) lists every skill with
+The generated [plugin README](plugins/pstack-skills/README.md) lists every skill with
 its full frontmatter description and a working link. The root README links
 to that catalog and owns installation and packaging instructions.
 
@@ -63,9 +63,9 @@ relative source path. Grok accepts the Claude-compatible catalog. Keep
 `extensions.com.openai.interface` equal to the Codex manifest's `interface`;
 the inline extension replaces the compatibility overlay rather than merging.
 
-Hermes reads `plugins/pstack/plugin.json` and the immediate skill directories.
+Hermes reads `plugins/pstack-skills/plugin.json` and the immediate skill directories.
 Marketplace submissions use a published full commit SHA and the
-`plugins/pstack` subdirectory in the upstream Hermes catalog.
+`plugins/pstack-skills` subdirectory in the upstream Hermes catalog.
 
 ## Verify changes
 
@@ -76,12 +76,12 @@ python3 scripts/sync_plugin.py --check
 python3 scripts/check_compatibility.py
 python3 -m unittest discover -s scripts -p 'test_*.py'
 python3 scripts/package_plugins.py --check
-hermes plugins validate plugins/pstack
+hermes plugins validate plugins/pstack-skills
 ```
 
 When available, run `claude plugin validate . --strict`,
-`claude plugin validate plugins/pstack --strict`, and
-`grok plugin validate plugins/pstack`. Rebuild with
+`claude plugin validate plugins/pstack-skills --strict`, and
+`grok plugin validate plugins/pstack-skills`. Rebuild with
 `python3 scripts/package_plugins.py` and verify the final ZIP's contents.
 
 Report missing tooling, untested workflows, and installation results. Claim
