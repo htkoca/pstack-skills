@@ -1,17 +1,17 @@
 ---
 name: setup-pstack
-description: "Configure pstack model and reasoning preferences per role for T3 Code, Codex, Claude Code, or Grok. Detects current-host capabilities and writes project-local .pstack/models.md. Use for /setup-pstack, \"configure pstack models\", \"pstack budget\", or changing model choices."
+description: "Configure pstack model and reasoning preferences per role. Detects current-host capabilities and writes project-local .pstack/models.md. Use for /setup-pstack, \"configure pstack models\", \"pstack budget\", or changing model choices."
 ---
 
 Read [runtime guidance](../../docs/harness/README.md) before following this skill.
 
 # Setup pstack
 
-Configure role preferences for the current project in `.pstack/models.md`. The same file works in T3 Code, Codex, Claude Code, and Grok. It is read by pstack, not an automatically loaded host rule.
+Configure role preferences for the current project in `.pstack/models.md`. pstack reads this file across supported runtimes.
 
 ## 1. Detect capabilities
 
-Read the current host guide and [model policy](../../docs/harness/models.md). Use the actual delegation schema and available model catalog. Do not infer a model's availability from its vendor or synthesize IDs from reasoning labels. If model selection is hidden or no catalog is available, `inherit-parent` still works; explain that explicit overrides cannot be verified.
+Read the current host guide and [model policy](../../docs/harness/models.md). Use the actual delegation schema and available model catalog. Do not infer a model's availability from its vendor or synthesize IDs from reasoning labels. If model selection is hidden or no catalog is available, leave delegation defaults in effect and report that explicit overrides cannot be verified.
 
 ## 2. Load existing choices
 
@@ -21,7 +21,7 @@ Read `.pstack/models.md` in the target project's root if it exists. Preserve exp
 
 Show the current choices and ask which to keep or change using the host's available question tool, or plain chat. Offer `inherit` (default), `small`, `medium`, and `large` as relative budgets. `inherit` preserves the session's reasoning setting. Other budgets select only supported effort values for each chosen model; if the host cannot set effort independently, record the preference and explain that it cannot be applied. Never encode effort by inventing a model ID.
 
-The default for every role is the session model. Default panels have two fresh agents on that model. When the user chooses available alternatives, list each actual model and reasoning setting before saving. A user-requested multi-vendor review needs models from those vendors; a same-model panel does not satisfy that request.
+The default for every role is the runtime's delegation model. Default panels have two fresh agents using that setting. When the user chooses available alternatives, list each actual model and reasoning setting before saving. A user-requested multi-vendor review needs models from those vendors.
 
 ## 4. Write the project preferences
 

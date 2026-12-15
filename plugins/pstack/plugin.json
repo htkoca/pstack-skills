@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pstack",
-  "version": "0.15.56",
-  "description": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, and Grok.",
+  "version": "0.15.57",
+  "description": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, Grok, and Hermes Agent.",
   "author": {
     "name": "Tony Ko (fork maintainer), Lauren Tan (original author)",
     "url": "https://github.com/htkoca"
@@ -22,7 +22,7 @@
       "interface": {
         "displayName": "pstack",
         "shortDescription": "Coding skills and agents",
-        "longDescription": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, and Grok.",
+        "longDescription": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, Grok, and Hermes Agent.",
         "developerName": "Tony Ko (fork maintainer), Lauren Tan (original author)",
         "category": "Productivity",
         "capabilities": [

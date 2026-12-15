@@ -1,6 +1,6 @@
 # Model policy
 
-All pstack roles default to the active session's model and reasoning setting. This applies to T3 Code and native Codex, Claude Code, and Grok. A role changes model only through a user-selected preference that the current runtime can apply.
+All pstack roles leave model and reasoning overrides unset by default. The active runtime applies its delegation defaults, including any existing Hermes delegation configuration. Apply pstack role preferences only when the current runtime exposes a matching option.
 
 ## Preferences
 

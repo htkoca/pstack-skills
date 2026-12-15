@@ -39,7 +39,7 @@ def check_compatibility(plugin):
             errors.append(f"{path.relative_to(plugin)}: missing runtime guidance")
     guidance = plugin / "docs/harness/README.md"
     content = guidance.read_text(encoding="utf-8")
-    for name in ["t3-code", "codex", "claude-code", "grok", "models"]:
+    for name in ["t3-code", "codex", "claude-code", "grok", "hermes", "models"]:
         if not (plugin / f"docs/harness/{name}.md").is_file() or f"./{name}.md" not in content:
             errors.append(f"Missing runtime guide or link: {name}")
     if errors:
@@ -50,6 +50,6 @@ def check_compatibility(plugin):
 if __name__ == "__main__":
     try:
         count = check_compatibility(ROOT / "plugins/pstack")
-        print(f"Validated {count} shared skills for T3, Codex, Claude Code, and Grok portability.")
+        print(f"Validated {count} shared skills for T3, Codex, Claude Code, Grok, and Hermes portability.")
     except (ValueError, OSError) as error:
         sys.exit(str(error))

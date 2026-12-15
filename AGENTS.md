@@ -1,6 +1,9 @@
 # Agent Instructions
 
-See [README.md](README.md) for distribution and [runtime guidance](plugins/pstack/docs/harness/README.md) for how the shared skills run.
+## Start
+
+- Read [README.md](README.md) for distribution and [runtime guidance](plugins/pstack/docs/harness/README.md) for host behavior.
+- Load the user's git and writing skills before implementing changes. Read the active host guide before changing a workflow that calls host tools.
 
 ## Version the plugin
 
@@ -22,19 +25,18 @@ update an installed copy automatically.
 
 ## Keep one portable source
 
-Shared skills live at `plugins/pstack/skills/`. Do not maintain separate skill
-copies for Codex, Claude Code, or Grok. Keep provider-specific tool names,
-arguments, paths, and capabilities in `docs/harness/`; shared skills link to
-that guidance and describe the work without assuming a provider API.
+Shared skills live at `plugins/pstack/skills/`. Use the same source across hosts.
+Keep host-specific tool names, arguments, paths, and capabilities in
+`docs/harness/`. Shared skills link to that guidance.
 
 T3 Code manages the provider chats. Detect the active session's tools and
 capabilities each time; a Codex chat does not determine what a later Claude
 Code or Grok chat exposes. Read the T3 guide before native provider mappings.
 Do not switch providers, invent model IDs, or bypass unavailable delegation.
 
-Models and reasoning inherit the current session by default. Optional role
-preferences belong in the target project's `.pstack/models.md`; setup must
-not change native provider settings or replace another vendor's choices.
+Roles use the host's delegation defaults. Optional role preferences belong in
+the target project's `.pstack/models.md`. Setup must preserve native provider
+settings and preferences for other hosts.
 User scope, branch, worktree, commit, review, and communication rules prevail.
 Installation does not connect services or grant extra permissions.
 
@@ -43,8 +45,8 @@ Installation does not connect services or grant extra permissions.
 `plugins/pstack/common-agents/*.md` owns each agent's prompt. Claude Code and
 Cursor read these files through their manifests. Grok reads generated Markdown
 copies in `agents/`, and Codex uses generated TOML templates in `codex-agents/`.
-T3 may need the shared prompt in a generic delegate's brief. Claim registration
-only when the host exposes the named agent.
+Hermes and T3 can pass the shared prompt in a generic delegate's brief. Claim
+registration only when the host exposes the named agent.
 
 Run `python3 scripts/sync_plugin.py` after changing agent prompts or skill
 descriptions. Never hand-edit generated Codex templates or the plugin README.
@@ -61,20 +63,20 @@ relative source path. Grok accepts the Claude-compatible catalog. Keep
 `extensions.com.openai.interface` equal to the Codex manifest's `interface`;
 the inline extension replaces the compatibility overlay rather than merging.
 
-Preserve repository visibility and account sharing. Publish, push, install,
-or update account plugins only within the user's authorization. Follow the
-requested checkout and branch; do not create worktrees when forbidden.
-Keep local caches, generated ZIPs, secrets, and machine configuration out of git.
+Hermes reads `plugins/pstack/plugin.json` and the immediate skill directories.
+Marketplace submissions use a published full commit SHA and the
+`plugins/pstack` subdirectory in the upstream Hermes catalog.
 
 ## Verify changes
 
-Run the source checks:
+Run the source checks with Python 3.11 or newer:
 
 ```sh
 python3 scripts/sync_plugin.py --check
 python3 scripts/check_compatibility.py
 python3 -m unittest discover -s scripts -p 'test_*.py'
 python3 scripts/package_plugins.py --check
+hermes plugins validate plugins/pstack
 ```
 
 When available, run `claude plugin validate . --strict`,
@@ -82,6 +84,10 @@ When available, run `claude plugin validate . --strict`,
 `grok plugin validate plugins/pstack`. Rebuild with
 `python3 scripts/package_plugins.py` and verify the final ZIP's contents.
 
-These checks prove packaging, instruction consistency, and discovery, not
-end-to-end model behavior. Report missing tools, unavailable providers,
-unexecuted workflow checks, and installation verification separately.
+Report missing tooling, untested workflows, and installation results. Claim
+model behavior only after testing the workflow in that host.
+
+## Changes
+
+- Preserve repository visibility and account sharing. Get the owner's authorization before committing, pushing, publishing, or changing installed account plugins.
+- Follow the requested checkout and branch. Keep caches, generated ZIPs, secrets, and machine configuration out of Git.

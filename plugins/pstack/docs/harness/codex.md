@@ -21,6 +21,6 @@ Use the current native spawn, message, and wait tools. Their names and accepted 
 
 ## References
 
-- [Custom agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents)
+- [Codex custom agents](https://developers.openai.com/codex/subagents#custom-agents)
 - [Plugin packages](https://developers.openai.com/plugins/build/plugins)
 - [Plugin manifest fields](https://github.com/openai/codex/blob/main/codex-rs/plugin/src/manifest.rs)

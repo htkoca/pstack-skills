@@ -1,6 +1,6 @@
 # pstack
 
-Portable skills and agent prompts for T3 Code, Codex, Claude Code, and Grok.
+Portable skills and agent prompts for T3 Code, Codex, Claude Code, Grok, and Hermes Agent.
 
 This fork is maintained by [Tony Ko](https://github.com/htkoca). Lauren Tan created the [original pstack for Cursor](https://github.com/cursor/plugins/tree/main/pstack).
 
@@ -21,6 +21,11 @@ grok plugin marketplace add https://github.com/htkoca/pstack-skills.git
 grok plugin install 'https://github.com/htkoca/pstack-skills.git#plugins/pstack' --trust
 ```
 
+```sh
+hermes plugins install htkoca/pstack-skills/plugins/pstack --no-enable
+hermes plugins enable pstack
+```
+
 Private repositories require Git access. Start a new session after installation.
 
 ## Usage
@@ -29,13 +34,17 @@ Start with [poteto-mode](./skills/poteto-mode/SKILL.md). Use [poteto-help](./ski
 
 In T3 Code, use the active chat provider and follow [T3 runtime guidance](./docs/harness/t3-code.md). Each new chat detects its own tools; a Codex chat does not imply later Claude or Grok chats use the same APIs.
 
-Models inherit the current session unless the project has applicable [model preferences](./docs/harness/models.md).
+Roles use the active runtime's delegation defaults unless the project has applicable [model preferences](./docs/harness/models.md).
 
 Read the [runtime guidance](./docs/harness/README.md) for host-specific tools, models, and limitations.
+
+In Hermes Agent, load `pstack:poteto-help`. Workflows can invoke shell commands and use the project files and tools available to the session. Review repository scope and permissions before running a workflow.
 
 ## Agents
 
 Native Claude Code and Grok register both bundled agents. T3 may instead pass the shared prompt to a generic delegate. Native Codex requires the [TOML templates](./codex-agents/) to be configured separately, or a delegate instructed to read the agent source. See the [Codex guide](./docs/harness/codex.md).
+
+Hermes uses the same shared prompts in its generic delegates. See the [Hermes guide](./docs/harness/hermes.md).
 
 | Agent | Description |
 | --- | --- |
@@ -95,7 +104,7 @@ Native Claude Code and Grok register both bundled agents. T3 may instead pass th
 | [recall](./skills/recall/SKILL.md) | Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work. |
 | [reflect](./skills/reflect/SKILL.md) | Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect. |
 | [reframe](./skills/reframe/SKILL.md) | Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe. |
-| [setup-pstack](./skills/setup-pstack/SKILL.md) | Configure pstack model and reasoning preferences per role for T3 Code, Codex, Claude Code, or Grok. Detects current-host capabilities and writes project-local .pstack/models.md. Use for /setup-pstack, "configure pstack models", "pstack budget", or changing model choices. |
+| [setup-pstack](./skills/setup-pstack/SKILL.md) | Configure pstack model and reasoning preferences per role. Detects current-host capabilities and writes project-local .pstack/models.md. Use for /setup-pstack, "configure pstack models", "pstack budget", or changing model choices. |
 | [sharpen](./skills/sharpen/SKILL.md) | Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen. |
 | [show-me-your-work](./skills/show-me-your-work/SKILL.md) | Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Local by default; commit it when a reviewer needs the trail to trust the result. Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away. |
 | [statechart](./skills/statechart/SKILL.md) | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees, gaps, failing steps, native code, and custom axioms for Lean 4. Use for /statechart. |

@@ -26,7 +26,7 @@ Infer the need from the message and the conversation. A named situation, such as
 
 Check the state that changes the answer, and mention it only when it does:
 
-- No model-preference file for the current host means no role override exists. Apply the runtime guide: Codex, Claude Code, and Grok inherit the session model without assuming another host's model IDs.
+- When the project has no model preference for a role, use the current runtime's delegation defaults.
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
 
@@ -45,7 +45,7 @@ Installing changes nothing until the user invokes a skill. Only `/setup-pstack` 
 
 If cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Rerun `/setup-pstack` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on Auto or a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/poteto-mode` for work that needs rigor.
 
-pstack supports T3 Code with Codex, Claude Code, and Grok. The [runtime guide](../../docs/harness/README.md) selects the actual delegation and model route. Native Claude Code and Grok register bundled agents; T3 and native Codex can use the generated definitions or an explicit shared-prompt brief as supported by their session.
+pstack supports T3 Code with Codex, Claude Code, and Grok, their native CLIs, and Hermes Agent. Use the [runtime guide](../../docs/harness/README.md) to select the delegation and model route. When the runtime uses a generic delegate, include the shared agent prompt in its brief.
 
 ## Start a task with poteto-mode
 
