@@ -8,12 +8,12 @@ This fork is maintained by [Tony Ko](https://github.com/htkoca). Lauren Tan crea
 
 ```sh
 claude plugin marketplace add https://github.com/htkoca/pstack-skills.git
-claude plugin install pstack-skills@htkoca-pstack
+claude plugin install pstack-skills@pstack-skills
 ```
 
 ```sh
 codex plugin marketplace add https://github.com/htkoca/pstack-skills --ref main
-codex plugin add pstack-skills@htkoca-pstack
+codex plugin add pstack-skills@pstack-skills
 ```
 
 ```sh

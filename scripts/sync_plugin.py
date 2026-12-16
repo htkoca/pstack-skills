@@ -48,6 +48,7 @@ def read_prompt(path):
 def generated_files():
     metadata = json.loads((PLUGIN / "plugin.json").read_text())
     name = metadata["name"]
+    marketplace = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())["name"]
     source = f'https://github.com/htkoca/pstack-skills.git#{PLUGIN.relative_to(ROOT).as_posix()}'
     lines = [
         f"# {name}", "", metadata["description"], "",
@@ -56,10 +57,10 @@ def generated_files():
         "", "## Install", "",
         "```sh",
         "claude plugin marketplace add https://github.com/htkoca/pstack-skills.git",
-        f"claude plugin install {name}@htkoca-pstack",
+        f"claude plugin install {name}@{marketplace}",
         "```", "", "```sh",
         "codex plugin marketplace add https://github.com/htkoca/pstack-skills --ref main",
-        f"codex plugin add {name}@htkoca-pstack",
+        f"codex plugin add {name}@{marketplace}",
         "```", "",
         "```sh",
         "grok plugin marketplace add https://github.com/htkoca/pstack-skills.git",

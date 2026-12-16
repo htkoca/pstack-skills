@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pstack-skills",
-  "version": "0.15.59",
+  "version": "0.15.60",
   "description": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, Grok, and Hermes Agent.",
   "author": {
     "name": "Tony Ko (fork maintainer), Lauren Tan (original author)",

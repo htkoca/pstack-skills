@@ -16,16 +16,16 @@ See [AGENTS.md](./AGENTS.md) for repository maintenance and validation rules.
 
 ## Distribution
 
-The Codex, Claude Code, and Grok CLIs use the `htkoca-pstack` marketplace:
+The Codex, Claude Code, and Grok CLIs use the `pstack-skills` marketplace:
 
 ```sh
 claude plugin marketplace add https://github.com/htkoca/pstack-skills.git
-claude plugin install pstack-skills@htkoca-pstack
+claude plugin install pstack-skills@pstack-skills
 ```
 
 ```sh
 codex plugin marketplace add https://github.com/htkoca/pstack-skills --ref main
-codex plugin add pstack-skills@htkoca-pstack
+codex plugin add pstack-skills@pstack-skills
 ```
 
 ```sh
