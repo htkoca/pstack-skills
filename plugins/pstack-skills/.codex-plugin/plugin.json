@@ -1,6 +1,6 @@
 {
   "name": "pstack-skills",
-  "version": "0.15.58",
+  "version": "0.15.59",
   "description": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, Grok, and Hermes Agent.",
   "author": {
     "name": "Tony Ko (fork maintainer), Lauren Tan (original author)",
@@ -18,7 +18,7 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "pstack-skills",
+    "displayName": "PStack Skills",
     "shortDescription": "Coding skills and agents",
     "longDescription": "Portable skills and agent prompts for T3 Code, Codex, Claude Code, Grok, and Hermes Agent.",
     "developerName": "Tony Ko (fork maintainer), Lauren Tan (original author)",

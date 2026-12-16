@@ -1,7 +1,7 @@
 {
   "name": "htkoca-pstack",
   "interface": {
-    "displayName": "pstack-skills"
+    "displayName": "PStack Skills"
   },
   "plugins": [
     {
